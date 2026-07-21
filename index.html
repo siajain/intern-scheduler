@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Public Floor Work Intern Scheduler (CiS)</title>
+  <meta name="description" content="Public floor work intern scheduling tool for CiS.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-gradient"></div>
+  <div class="app">
+    <header class="header">
+      <h1>Public Floor Work Intern Scheduler (CiS)</h1>
+    </header>
+
+    <div class="config-grid">
+      <!-- Interns Panel -->
+      <section class="panel glass" id="interns-panel">
+        <div class="panel-header">
+          <h2>👥 Interns</h2>
+          <label class="select-all-label">
+            <input type="checkbox" id="select-all-interns" checked>
+            <span class="custom-check"></span>
+            <span>Select All</span>
+          </label>
+        </div>
+        <p class="panel-hint">Check <strong>AM / PM</strong> per intern · <strong>Double-click</strong> a name to rename · <strong>+</strong> to add · hover <strong>×</strong> to remove · Click the 🎨 circle to change a level's color</p>
+
+        <div class="shift-columns-header intern-cols">
+          <span></span><span class="shift-col-label">AM</span><span class="shift-col-label">PM</span><span></span>
+        </div>
+
+        <div class="level-group" id="level-group-L1">
+          <div class="level-header">
+            <h3><span class="level-badge l1">L1</span> Level 1 <input type="color" class="level-color-picker" data-level="l1" value="#0891b2" title="Change L1 color"></h3>
+            <label class="group-select-all"><input type="checkbox" data-group="L1" checked><span class="custom-check"></span><span>All</span></label>
+          </div>
+          <div class="intern-list" id="l1-interns"></div>
+          <div class="add-inline" data-level="L1"><input type="text" placeholder="Add L1 intern…" class="add-input"><button class="btn-add-sm" title="Add">+</button></div>
+        </div>
+        <div class="level-group" id="level-group-L2">
+          <div class="level-header">
+            <h3><span class="level-badge l2">L2</span> Level 2 <input type="color" class="level-color-picker" data-level="l2" value="#7c3aed" title="Change L2 color"></h3>
+            <label class="group-select-all"><input type="checkbox" data-group="L2" checked><span class="custom-check"></span><span>All</span></label>
+          </div>
+          <div class="intern-list" id="l2-interns"></div>
+          <div class="add-inline" data-level="L2"><input type="text" placeholder="Add L2 intern…" class="add-input"><button class="btn-add-sm" title="Add">+</button></div>
+        </div>
+        <div class="level-group" id="level-group-L3">
+          <div class="level-header">
+            <h3><span class="level-badge l3">L3</span> Level 3 <input type="color" class="level-color-picker" data-level="l3" value="#db2777" title="Change L3 color"></h3>
+            <label class="group-select-all"><input type="checkbox" data-group="L3" checked><span class="custom-check"></span><span>All</span></label>
+          </div>
+          <div class="intern-list" id="l3-interns"></div>
+          <div class="add-inline" data-level="L3"><input type="text" placeholder="Add L3 intern…" class="add-input"><button class="btn-add-sm" title="Add">+</button></div>
+        </div>
+        <div class="level-group" id="level-group-L4">
+          <div class="level-header">
+            <h3><span class="level-badge l4">L4</span> Level 4 <input type="color" class="level-color-picker" data-level="l4" value="#d97706" title="Change L4 color"></h3>
+            <label class="group-select-all"><input type="checkbox" data-group="L4" checked><span class="custom-check"></span><span>All</span></label>
+          </div>
+          <div class="intern-list" id="l4-interns"></div>
+          <div class="add-inline" data-level="L4"><input type="text" placeholder="Add L4 intern…" class="add-input"><button class="btn-add-sm" title="Add">+</button></div>
+        </div>
+      </section>
+
+      <!-- Stations Panel -->
+      <section class="panel glass" id="stations-panel">
+        <div class="panel-header">
+          <h2>📍 Stations</h2>
+          <label class="select-all-label">
+            <input type="checkbox" id="select-all-stations" checked>
+            <span class="custom-check"></span>
+            <span>Select All</span>
+          </label>
+        </div>
+        <p class="panel-hint">Toggle <strong>AM / PM</strong> per station · <strong>Double-click</strong> a name to rename · 🌿 = Rainforest</p>
+        <div class="shift-columns-header station-cols">
+          <span></span><span class="shift-col-label">AM</span><span class="shift-col-label">PM</span><span></span>
+        </div>
+        <div class="station-list" id="station-list"></div>
+
+        <div class="add-station-form">
+          <p class="form-hint">Add a new station — enter name, optional emoji, tick if rainforest:</p>
+          <div class="add-station-top">
+            <input type="text" placeholder="Station name" class="add-input station-name-input" id="new-station-name">
+            <input type="text" placeholder="Emoji" class="add-input emoji-input" id="new-station-emoji" maxlength="4">
+          </div>
+          <div class="add-station-bottom">
+            <label class="rf-checkbox"><input type="checkbox" id="new-station-rf"><span class="custom-check"></span><span>Rainforest 🌿</span></label>
+            <button class="btn-add-station" id="add-station-btn">+ Add Station</button>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+        <div class="shifts-section">
+          <h3>🕐 Shifts</h3>
+          <div class="shift-toggles">
+            <label class="shift-label"><input type="checkbox" id="shift-am" checked><span class="custom-check"></span><span>AM</span><span class="shift-detail">2 rotations</span></label>
+            <label class="shift-label"><input type="checkbox" id="shift-pm" checked><span class="custom-check"></span><span>PM</span><span class="shift-detail">2 rotations</span></label>
+          </div>
+        </div>
+        <div class="legend"><span class="legend-item"><span class="rainforest-dot"></span> Rainforest (no back-to-back)</span></div>
+      </section>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" id="generate-btn"><span class="btn-icon">⚡</span> Generate Schedule</button>
+      <button class="btn btn-secondary" id="reshuffle-btn" disabled><span class="btn-icon">🔀</span> Reshuffle</button>
+    </div>
+    <div class="message-area" id="message-area"></div>
+
+    <!-- Schedule Output -->
+    <section class="schedule-section" id="schedule-section" style="display:none;">
+      <div class="schedule-header-row">
+        <h2>📋 Generated Schedule</h2>
+        <div class="schedule-toolbar">
+          <button class="btn-tool" id="undo-btn" disabled>↩ Undo</button>
+          <button class="btn-tool" id="redo-btn" disabled>↪ Redo</button>
+        </div>
+      </div>
+      <p class="drag-hint">Drag chips to swap stations in the same row · Click <strong>×</strong> on a chip to remove that intern from the shift · Hover a column header and click <strong>×</strong> to remove a station</p>
+      <div class="schedule-table-wrapper">
+        <table class="schedule-table" id="schedule-table">
+          <thead id="schedule-head"></thead>
+          <tbody id="schedule-body"></tbody>
+        </table>
+      </div>
+      <div class="schedule-legend">
+        <span class="legend-item"><span class="level-dot l1-dot"></span> L1</span>
+        <span class="legend-item"><span class="level-dot l2-dot"></span> L2</span>
+        <span class="legend-item"><span class="level-dot l3-dot"></span> L3</span>
+        <span class="legend-item"><span class="level-dot l4-dot"></span> L4</span>
+      </div>
+      <div class="violations-panel" id="violations-panel" style="display:none;">
+        <h3>⚠️ Constraint Issues</h3>
+        <ul id="violations-list"></ul>
+      </div>
+      <div class="download-bar" id="download-bar">
+        <span class="download-label">📥 Download as PDF:</span>
+        <button class="btn-download" id="dl-am">AM Only</button>
+        <button class="btn-download" id="dl-pm">PM Only</button>
+        <button class="btn-download" id="dl-both">Both Shifts</button>
+      </div>
+    </section>
+  </div>
+  <footer class="signature">Created by Sia Jain</footer>
+  <script src="app.js"></script>
+</body>
+</html>
